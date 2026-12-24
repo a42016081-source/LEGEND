@@ -31,14 +31,21 @@ th{color:#c9aee3}
 .plan{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#120c20;border:1px solid #4a2368;border-radius:12px;padding:12px;margin-bottom:10px}
 .plan b{font-size:18px}
 .plan button{width:auto;margin:0;padding:9px 16px;font-size:13px}
+.chip{display:inline-block;border:1px solid #7936ad;border-radius:8px;padding:3px 9px;margin:3px;font-size:13px;color:#dcb5ff}
 footer{text-align:center;padding:22px;color:#7d6b91;font-size:13px}
 @media(max-width:650px){.fields,.stats{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<header><div style="font-size:30px;color:#d9a2ff">♛</div><h1>LEGEND NETWORK</h1><p>Network Testing Console</p></header>
+<header>
+  <div style="font-size:30px;color:#d9a2ff">♛</div>
+  <h1>LEGEND NETWORK</h1>
+  <p>Network Testing Console</p>
+</header>
+
 <div class="wrap">
 
+  <!-- ============ LOGIN ============ -->
   <div class="card" id="loginCard">
     <h2 style="margin-top:0">🔐 Access</h2>
     <small>User apna redeem code daale, owner apni owner key.</small>
@@ -48,13 +55,16 @@ footer{text-align:center;padding:22px;color:#7d6b91;font-size:13px}
     <p id="loginMsg" role="status"></p>
   </div>
 
+  <!-- ============ PANEL ============ -->
   <div id="app" hidden>
+
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center">
         <h2 style="margin:0" id="roleTitle">⚡ Launch</h2>
         <button class="mini ghost" id="logoutBtn">Logout</button>
       </div>
       <small id="statusLine">syncing…</small>
+
       <div class="fields">
         <div><label for="ip">IP</label><input id="ip" placeholder="52.1.2.3"></div>
         <div><label for="port">Port</label><input id="port" type="number" value="80" min="1" max="65535"></div>
@@ -63,6 +73,12 @@ footer{text-align:center;padding:22px;color:#7d6b91;font-size:13px}
       <input id="dur" type="number" value="30" min="1">
       <button id="atkBtn">⚡ Start Attack</button>
       <p id="atkMsg" role="status"></p>
+
+      <div style="margin-top:10px">
+        <small>Often blocked ports:</small>
+        <div><span class="chip">22</span><span class="chip">25</span><span class="chip">123</span><span class="chip">161</span><span class="chip">3389</span></div>
+      </div>
+
       <div class="stats">
         <div class="stat">Running<b id="sRun">—</b></div>
         <div class="stat">Free slots<b id="sSlots">—</b></div>
@@ -72,8 +88,10 @@ footer{text-align:center;padding:22px;color:#7d6b91;font-size:13px}
 
     <div class="card">
       <h2 style="margin-top:0">▤ Jobs</h2>
-      <table><thead><tr><th>Target</th><th>Dur</th><th>Left</th><th></th></tr></thead>
-      <tbody id="jobBody"><tr><td colspan="4" class="muted">No jobs</td></tr></tbody></table>
+      <table>
+        <thead><tr><th>Target</th><th>Dur</th><th>Left</th><th></th></tr></thead>
+        <tbody id="jobBody"><tr><td colspan="4" class="muted">No jobs</td></tr></tbody>
+      </table>
       <button class="danger" id="stopAllBtn">■ Stop all my jobs</button>
       <p id="jobMsg" role="status"></p>
     </div>
@@ -86,8 +104,10 @@ footer{text-align:center;padding:22px;color:#7d6b91;font-size:13px}
       </div>
       <button id="genBtn">Generate code</button>
       <p id="genMsg" role="status"></p>
-      <table><thead><tr><th>Code</th><th>Left</th><th>Used</th><th></th></tr></thead>
-      <tbody id="codeBody"><tr><td colspan="4" class="muted">—</td></tr></tbody></table>
+      <table>
+        <thead><tr><th>Code</th><th>Left</th><th>Used</th><th></th></tr></thead>
+        <tbody id="codeBody"><tr><td colspan="4" class="muted">—</td></tr></tbody>
+      </table>
     </div>
 
     <div class="card" id="ownerSet" hidden>
@@ -105,57 +125,77 @@ footer{text-align:center;padding:22px;color:#7d6b91;font-size:13px}
       <small>Plan par tap karo — Telegram par admin ko message ban jayega.</small>
       <div id="plans" style="margin-top:12px"></div>
     </div>
+
   </div>
 </div>
+
 <footer>LEGEND NETWORK · Engine v4</footer>
 
 <script>
+/* ====== YAHAN APNA WORKER URL ====== */
 const API = "https://soul-api.kumarankush71178.workers.dev";
+
 const $ = id => document.getElementById(id);
 let KEY = localStorage.getItem("lg_key") || "";
 let SECRET = localStorage.getItem("lg_secret") || "";
-let ROLE = "", CFG = {prices:[], admin_username:"", max_time:240, max_concurrent:2}, POLL = null;
+let ROLE = "";
+let CFG = {prices:[], admin_username:"", max_time:240, max_concurrent:2};
+let POLL = null;
 
-const say=(el,t,c)=>{const n=$(el);n.className=c||"";n.textContent=t;};
-const secH = () => SECRET ? {"x-admin-secret":SECRET} : {};
+const say = (el, t, c) => { const n = $(el); n.className = c || ""; n.textContent = t; };
+const secH = () => SECRET ? {"x-admin-secret": SECRET} : {};
 
-async function call(path, opts={}){
+async function call(path, opts = {}){
   try{
-    const r = await fetch(API+path, {...opts,
-      headers:{"content-type":"application/json","x-api-key":KEY, ...(opts.headers||{})}});
-    const body = await r.json().catch(()=>({}));
-    return {code:r.status, body};
-  }catch(e){ return {code:0, body:{error:"network error"}}; }
+    const r = await fetch(API + path, {
+      ...opts,
+      headers: {"content-type":"application/json", "x-api-key": KEY, ...(opts.headers || {})}
+    });
+    const body = await r.json().catch(() => ({}));
+    return {code: r.status, body};
+  }catch(e){
+    return {code: 0, body: {error: "network error"}};
+  }
 }
 
 async function loadConfig(){
-  try{ const r = await fetch(API+"/api/config"); if(r.ok) CFG = await r.json(); }catch(e){}
-  $("sMax").textContent = CFG.max_time+"s";
+  try{
+    const r = await fetch(API + "/api/config");
+    if(r.ok) CFG = await r.json();
+  }catch(e){}
+  $("sMax").textContent = CFG.max_time + "s";
   $("dur").max = CFG.max_time;
   $("dur").value = Math.min(30, CFG.max_time);
-  $("plans").innerHTML = (CFG.prices||[]).map((p,i)=>
-    `<div class="plan"><div><b>${p.label}</b><br><small>${p.price} 💵</small></div>
-     <button data-buy="${i}">Buy</button></div>`).join("");
-  document.querySelectorAll("[data-buy]").forEach(b=>{
-    b.onclick = ()=>{
+
+  $("plans").innerHTML = (CFG.prices || []).map((p, i) =>
+    `<div class="plan">
+       <div><b>${p.label}</b><br><small>${p.price} 💵</small></div>
+       <button data-buy="${i}">Buy</button>
+     </div>`).join("");
+
+  document.querySelectorAll("[data-buy]").forEach(b => {
+    b.onclick = () => {
       const p = CFG.prices[+b.dataset.buy];
       const txt = encodeURIComponent(`Hi, mujhe plan chahiye: ${p.label} (${p.price})`);
-      window.open(`https://t.me/${CFG.admin_username}?text=${txt}`,"_blank");
+      window.open(`https://t.me/${CFG.admin_username}?text=${txt}`, "_blank");
     };
   });
 }
 
 async function doLogin(){
   KEY = $("keyIn").value.trim();
-  if(!KEY) return say("loginMsg","key daalo","bad");
-  say("loginMsg","checking…","muted");
-  const r = await call("/api/login",{method:"POST", body:JSON.stringify({key:KEY})});
-  if(r.code !== 200) return say("loginMsg", r.body.error||"login failed","bad");
+  if(!KEY) return say("loginMsg", "key daalo", "bad");
+  say("loginMsg", "checking…", "muted");
+
+  const r = await call("/api/login", {method:"POST", body: JSON.stringify({key: KEY})});
+  if(r.code !== 200) return say("loginMsg", r.body.error || "login failed", "bad");
+
   ROLE = r.body.role;
-  localStorage.setItem("lg_key",KEY);
+  localStorage.setItem("lg_key", KEY);
+
   if(ROLE === "owner" && !SECRET){
     const s = prompt("Owner admin secret:");
-    if(s){ SECRET = s.trim(); localStorage.setItem("lg_secret",SECRET); }
+    if(s){ SECRET = s.trim(); localStorage.setItem("lg_secret", SECRET); }
   }
   enterApp();
 }
@@ -166,49 +206,72 @@ function enterApp(){
   $("roleTitle").textContent = ROLE === "owner" ? "⚡ Owner Console" : "⚡ Launch Attack";
   $("ownerCard").hidden = ROLE !== "owner";
   $("ownerSet").hidden = ROLE !== "owner";
-  clearInterval(POLL); poll(); POLL = setInterval(poll,3000);
+  clearInterval(POLL);
+  poll();
+  POLL = setInterval(poll, 3000);
 }
 
 function logout(){
-  clearInterval(POLL); localStorage.removeItem("lg_key");
-  KEY=""; ROLE=""; $("app").hidden=true; $("loginCard").hidden=false;
-  say("loginMsg","logged out","muted");
+  clearInterval(POLL);
+  localStorage.removeItem("lg_key");
+  KEY = ""; ROLE = "";
+  $("app").hidden = true;
+  $("loginCard").hidden = false;
+  say("loginMsg", "logged out", "muted");
 }
 
 async function poll(){
   const r = await call("/api/status");
   if(r.code === 401){ logout(); return; }
-  if(r.code !== 200) return say("statusLine", r.body.error||"status error","bad");
-  const items = r.body.items||[];
+  if(r.code !== 200) return say("statusLine", r.body.error || "status error", "bad");
+
+  const items = r.body.items || [];
   $("sRun").textContent = items.length;
-  $("sSlots").textContent = Math.max(0,(r.body.max_concurrent||0)-items.length);
-  $("sMax").textContent = (r.body.max_time||0)+"s";
-  $("statusLine").textContent = "engine live · "+items.length+"/"+r.body.max_concurrent+" slots";
-  $("jobBody").innerHTML = items.map(j=>{
-    const left = Math.max(0, Math.round((j.created + j.time*1000 - Date.now())/1000));
-    return `<tr><td>${j.ip}:${j.port}</td><td>${j.time}s</td><td class="ok">${left}s</td>
-      <td><button class="mini danger" data-stop="${j.id}">■</button></td></tr>`;
+  $("sSlots").textContent = Math.max(0, (r.body.max_concurrent || 0) - items.length);
+  $("sMax").textContent = (r.body.max_time || 0) + "s";
+  $("statusLine").textContent = "engine live · " + items.length + "/" + r.body.max_concurrent + " slots";
+
+  $("jobBody").innerHTML = items.map(j => {
+    const left = Math.max(0, Math.round((j.created + j.time * 1000 - Date.now()) / 1000));
+    return `<tr>
+      <td>${j.ip}:${j.port}</td><td>${j.time}s</td><td class="ok">${left}s</td>
+      <td><button class="mini danger" data-stop="${j.id}">■</button></td>
+    </tr>`;
   }).join("") || `<tr><td colspan="4" class="muted">No jobs</td></tr>`;
-  document.querySelectorAll("[data-stop]").forEach(b=>{
-    b.onclick = async ()=>{ await call("/api/stop",{method:"POST",body:JSON.stringify({id:b.dataset.stop})}); poll(); };
+
+  document.querySelectorAll("[data-stop]").forEach(b => {
+    b.onclick = async () => {
+      await call("/api/stop", {method:"POST", body: JSON.stringify({id: b.dataset.stop})});
+      poll();
+    };
   });
+
   if(ROLE === "owner"){
     const s = await call("/api/admin/settings");
-    if(s.code === 200){ $("setTime").value = s.body.max_time; $("setConc").value = s.body.max_concurrent; }
+    if(s.code === 200){
+      $("setTime").value = s.body.max_time;
+      $("setConc").value = s.body.max_concurrent;
+    }
     loadCodes();
   }
 }
 
 async function loadCodes(){
-  const r = await call("/api/admin/codes",{headers:secH()});
+  const r = await call("/api/admin/codes", {headers: secH()});
   if(r.code !== 200) return;
-  $("codeBody").innerHTML = (r.body.items||[]).map(c=>{
-    const h = Math.max(0, Math.round((c.expires_at-Date.now())/3600000));
-    return `<tr><td><code>${c.code}</code></td><td>${h}h</td><td>${c.redeem_count}/${c.max_uses}</td>
-      <td><button class="mini danger" data-del="${c.code}">✕</button></td></tr>`;
+  $("codeBody").innerHTML = (r.body.items || []).map(c => {
+    const h = Math.max(0, Math.round((c.expires_at - Date.now()) / 3600000));
+    return `<tr>
+      <td><code>${c.code}</code></td><td>${h}h</td><td>${c.redeem_count}/${c.max_uses}</td>
+      <td><button class="mini danger" data-del="${c.code}">✕</button></td>
+    </tr>`;
   }).join("") || `<tr><td colspan="4" class="muted">—</td></tr>`;
-  document.querySelectorAll("[data-del]").forEach(b=>{
-    b.onclick = async ()=>{ await call("/api/admin/code?code="+encodeURIComponent(b.dataset.del),{method:"DELETE",headers:secH()}); loadCodes(); };
+
+  document.querySelectorAll("[data-del]").forEach(b => {
+    b.onclick = async () => {
+      await call("/api/admin/code?code=" + encodeURIComponent(b.dataset.del), {method:"DELETE", headers: secH()});
+      loadCodes();
+    };
   });
 }
 
@@ -216,37 +279,41 @@ $("loginBtn").onclick = doLogin;
 $("keyIn").onkeydown = e => { if(e.key === "Enter") doLogin(); };
 $("logoutBtn").onclick = logout;
 
-$("atkBtn").onclick = async ()=>{
-  const body = {ip:$("ip").value.trim(), port:+$("port").value, time:+$("dur").value};
-  const r = await call("/api/attack",{method:"POST", body:JSON.stringify(body)});
-  say("atkMsg", r.code===202 ? "✅ started" : (r.body.error||"failed"), r.code===202?"ok":"bad");
-  if(r.code===202) poll();
+$("atkBtn").onclick = async () => {
+  const body = {ip: $("ip").value.trim(), port: +$("port").value, time: +$("dur").value};
+  const r = await call("/api/attack", {method:"POST", body: JSON.stringify(body)});
+  say("atkMsg", r.code === 202 ? "✅ started" : (r.body.error || "failed"), r.code === 202 ? "ok" : "bad");
+  if(r.code === 202) poll();
 };
 
-$("stopAllBtn").onclick = async ()=>{
-  const r = await call("/api/stopall",{method:"POST", body:"{}"});
-  say("jobMsg", r.code===200 ? "stopped" : (r.body.error||"failed"), r.code===200?"ok":"bad");
+$("stopAllBtn").onclick = async () => {
+  const r = await call("/api/stopall", {method:"POST", body:"{}"});
+  say("jobMsg", r.code === 200 ? "stopped" : (r.body.error || "failed"), r.code === 200 ? "ok" : "bad");
   poll();
 };
 
-$("genBtn").onclick = async ()=>{
-  const r = await call("/api/admin/gen",{method:"POST", headers:secH(),
-    body:JSON.stringify({days:+$("genDays").value, uses:+$("genUses").value})});
-  say("genMsg", r.code===200 ? "✅ "+r.body.code : (r.body.error||"failed"), r.code===200?"ok":"bad");
-  if(r.code===200) loadCodes();
+$("genBtn").onclick = async () => {
+  const r = await call("/api/admin/gen", {
+    method:"POST", headers: secH(),
+    body: JSON.stringify({days: +$("genDays").value, uses: +$("genUses").value})
+  });
+  say("genMsg", r.code === 200 ? "✅ " + r.body.code : (r.body.error || "failed"), r.code === 200 ? "ok" : "bad");
+  if(r.code === 200) loadCodes();
 };
 
-$("setBtn").onclick = async ()=>{
-  const r = await call("/api/admin/settings",{method:"POST", headers:secH(),
-    body:JSON.stringify({max_time:+$("setTime").value, max_concurrent:+$("setConc").value})});
-  say("setMsg", r.code===200 ? "✅ saved" : (r.body.error||"failed"), r.code===200?"ok":"bad");
+$("setBtn").onclick = async () => {
+  const r = await call("/api/admin/settings", {
+    method:"POST", headers: secH(),
+    body: JSON.stringify({max_time: +$("setTime").value, max_concurrent: +$("setConc").value})
+  });
+  say("setMsg", r.code === 200 ? "✅ saved" : (r.body.error || "failed"), r.code === 200 ? "ok" : "bad");
 };
 
-(async ()=>{
+(async () => {
   await loadConfig();
   if(KEY){
-    const r = await call("/api/login",{method:"POST", body:JSON.stringify({key:KEY})});
-    if(r.code===200){ ROLE=r.body.role; enterApp(); }
+    const r = await call("/api/login", {method:"POST", body: JSON.stringify({key: KEY})});
+    if(r.code === 200){ ROLE = r.body.role; enterApp(); }
   }
 })();
 </script>
