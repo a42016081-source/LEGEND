@@ -1,201 +1,209 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEGEND NETWORK</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <style>
+:root{color-scheme:dark;--bg:#050506;--card:#16181B;--line:#24272B;--ink:#F3F4EF;--mut:#9BA0A6;--acc:#A6FF4D}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 80% 0,#35105b,transparent 55%),#090711;color:#f7efff;font:16px system-ui,sans-serif;min-height:100vh}
-header{text-align:center;padding:26px 20px}
-h1{font-size:clamp(26px,6vw,50px);font-style:italic;margin:0;letter-spacing:3px;background:linear-gradient(#fff,#b66cff);background-clip:text;color:transparent}
-header p{color:#c5a9df;margin:6px}
-.wrap{max-width:940px;margin:auto;padding:20px}
-.card{background:#100b1de8;border:1px solid #7936ad;border-radius:18px;box-shadow:0 0 24px #a020f022;padding:22px;margin-bottom:18px}
-label{display:block;margin:12px 0 6px;color:#dcb5ff;font-size:14px}
-input{width:100%;padding:14px;background:#0b0814;border:1px solid #663694;border-radius:10px;color:#fff;font:inherit}
-button{width:100%;margin-top:14px;padding:15px;border:1px solid #db9aff;border-radius:12px;background:linear-gradient(100deg,#a52aff,#49116e);color:#fff;font:bold 16px system-ui;cursor:pointer}
-button.ghost{background:#150d24;border-color:#4a2368;color:#c9aee3}
-button.danger{background:linear-gradient(100deg,#c22b3d,#5c1020);border-color:#ff8b9b}
-button.mini{width:auto;margin:0;padding:6px 12px;font-size:13px;border-radius:9px}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.stat{background:#100b1d;border:1px solid #4a2368;border-radius:14px;padding:12px;text-align:center;color:#dcb5ff;font-size:12px}
-.stat b{display:block;font-size:18px;color:#fff;margin-top:4px}
-small,.muted{color:#a891bd}
-.ok{color:#5ef08a}.bad{color:#ff6b6b}
-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
-th,td{text-align:left;padding:8px;border-bottom:1px solid #26163a}
-th{color:#c9aee3}
 [hidden]{display:none!important}
-.plan{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#120c20;border:1px solid #4a2368;border-radius:12px;padding:12px;margin-bottom:10px}
-.plan b{font-size:18px}
-.plan button{width:auto;margin:0;padding:9px 16px;font-size:13px}
-.chip{display:inline-block;border:1px solid #7936ad;border-radius:8px;padding:3px 9px;margin:3px;font-size:13px;color:#dcb5ff}
-footer{text-align:center;padding:22px;color:#7d6b91;font-size:13px}
-@media(max-width:650px){.fields,.stats{grid-template-columns:1fr 1fr}}
+body{margin:0;background:var(--bg);min-height:100vh;display:flex;justify-content:center;font:15px/1.5 'Space Grotesk',system-ui,sans-serif;color:var(--ink);overflow-x:hidden}
+::selection{background:var(--acc);color:#0A0A0A}
+#stage{width:100%;max-width:430px;min-height:100vh;background:#111214;position:relative;overflow:hidden;display:flex;flex-direction:column;padding-bottom:28px}
+.shard{position:absolute;top:0;right:-70px;width:240px;height:240px;background:var(--acc);opacity:.9;transform:rotate(38deg);border-radius:48px;clip-path:polygon(0 0,100% 0,100% 55%,0 25%);pointer-events:none}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:16px 22px 0;font-size:13px;font-weight:700;position:relative;z-index:2}
+.sbar .ic{display:flex;gap:6px;align-items:center;opacity:.9}
+header{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:34px 24px 0;text-align:center}
+.tile{width:100px;height:100px;border-radius:24px;background:#0A0A0A;border:3px solid var(--acc);display:flex;align-items:center;justify-content:center;transform:rotate(-4deg);box-shadow:6px 6px 0 var(--acc);overflow:hidden}
+.tile img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;mix-blend-mode:lighten}
+h1{margin:22px 0 0;font-size:27px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.by{margin:6px 0 0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+main{padding:26px 20px 0;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card h2{margin:0 0 4px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--acc)}
+.card .hint{margin:0 0 14px;font-size:12px;color:var(--mut)}
+label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:12px 0 6px}
+input{width:100%;padding:13px 14px;background:#0E1013;border:1px solid #2A2E33;border-radius:12px;color:var(--ink);font:inherit;font-size:15px}
+input:focus{outline:none;border-color:var(--acc)}
+button{width:100%;padding:14px;margin-top:14px;border:0;border-radius:12px;background:var(--acc);color:#0A0A0A;font:700 13px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:4px 4px 0 rgba(166,255,77,.22)}
+button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(166,255,77,.22)}
+button.ghost{background:transparent;color:var(--ink);border:1px solid #33373D;box-shadow:none}
+button.stop{background:#FF5C5C;color:#0A0A0A;box-shadow:4px 4px 0 rgba(255,92,92,.2)}
+button.mini{width:auto;margin:0;padding:8px 12px;font-size:11px;border-radius:9px;box-shadow:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rowtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stat{background:#0E1013;border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center}
+.stat span{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.stat b{display:block;margin-top:4px;font-size:17px}
+.job{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #1F2226;font-size:13px}
+.job:last-child{border-bottom:0}
+.job .t{font-weight:600}
+.job .d{color:var(--mut);font-size:11px;letter-spacing:.06em}
+.plan{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #1F2226}
+.plan:last-child{border-bottom:0}
+.plan .n{font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.plan .p{color:var(--acc);font-size:12px;letter-spacing:.1em}
+.plan button{width:auto;margin:0;padding:8px 14px;font-size:11px;box-shadow:none}
+.code{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #1F2226;font-size:12px}
+.code:last-child{border-bottom:0}
+code{font-family:ui-monospace,monospace;color:var(--acc);letter-spacing:.04em}
+.msg{min-height:18px;margin:12px 0 0;font-size:12px;color:var(--mut)}
+.msg.ok{color:var(--acc)}
+.msg.bad{color:#FF5C5C}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:11px;letter-spacing:.08em;border:1px solid #33373D;border-radius:8px;padding:4px 9px;color:var(--mut)}
+footer{margin-top:auto;padding:26px 20px 8px;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5E6368}
 </style>
 </head>
 <body>
-<header>
-  <div style="font-size:30px;color:#d9a2ff">♛</div>
-  <h1>LEGEND NETWORK</h1>
-  <p>Network Testing Console</p>
-</header>
+<div id="stage">
+  <div class="shard"></div>
 
-<div class="wrap">
-
-  <!-- ============ LOGIN ============ -->
-  <div class="card" id="loginCard">
-    <h2 style="margin-top:0">🔐 Access</h2>
-    <small>User apna redeem code daale, owner apni owner key.</small>
-    <label for="keyIn">Access key</label>
-    <input id="keyIn" type="password" placeholder="LG-XXXX ya owner key" autocomplete="off">
-    <button id="loginBtn">Login</button>
-    <p id="loginMsg" role="status"></p>
+  <div class="sbar"><span id="clock">00:00</span>
+    <span class="ic">
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 9L4 5L7 7L11 2L15 1" stroke="#F3F4EF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><rect x="1" y="1" width="14" height="10" rx="2" stroke="#F3F4EF" stroke-width="1.2"/><rect x="2.5" y="2.5" width="9" height="7" rx="1" fill="#F3F4EF"/><rect x="16" y="4" width="1.5" height="4" rx=".7" fill="#F3F4EF"/></svg>
+    </span>
   </div>
 
-  <!-- ============ PANEL ============ -->
-  <div id="app" hidden>
+  <header>
+    <div class="tile"><img alt="LEGEND NETWORK" src="logo.webp"></div>
+    <h1>LEGEND NETWORK</h1>
+    <p class="by" id="byLine">by @LEGEND_BLACKHATZ</p>
+  </header>
 
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <h2 style="margin:0" id="roleTitle">⚡ Launch</h2>
-        <button class="mini ghost" id="logoutBtn">Logout</button>
-      </div>
-      <small id="statusLine">syncing…</small>
+  <main>
+    <section class="card" id="loginCard">
+      <h2>Access</h2>
+      <p class="hint">User apna redeem code daale, owner apni owner key.</p>
+      <label for="keyIn">Access key</label>
+      <input id="keyIn" type="password" placeholder="LG-XXXX / owner key" autocomplete="off">
+      <button id="loginBtn">Login</button>
+      <p class="msg" id="loginMsg"></p>
+    </section>
 
-      <div class="fields">
-        <div><label for="ip">IP</label><input id="ip" placeholder="52.1.2.3"></div>
-        <div><label for="port">Port</label><input id="port" type="number" value="80" min="1" max="65535"></div>
-      </div>
-      <label for="dur">Duration (s)</label>
-      <input id="dur" type="number" value="30" min="1">
-      <button id="atkBtn">⚡ Start Attack</button>
-      <p id="atkMsg" role="status"></p>
+    <div id="app" hidden>
 
-      <div style="margin-top:10px">
-        <small>Often blocked ports:</small>
-        <div><span class="chip">22</span><span class="chip">25</span><span class="chip">123</span><span class="chip">161</span><span class="chip">3389</span></div>
-      </div>
+      <section class="card">
+        <div class="rowtop">
+          <h2 id="roleTitle">Launch</h2>
+          <button class="mini ghost" id="logoutBtn">Logout</button>
+        </div>
+        <p class="hint" id="statusLine">syncing…</p>
+        <div class="two">
+          <div><label for="ip">IP</label><input id="ip" placeholder="52.1.2.3"></div>
+          <div><label for="port">Port</label><input id="port" type="number" value="80" min="1" max="65535"></div>
+        </div>
+        <label for="dur">Duration (s)</label>
+        <input id="dur" type="number" value="30" min="1">
+        <button id="atkBtn">⚡ Start Attack</button>
+        <p class="msg" id="atkMsg"></p>
+        <div class="chips"><span class="chip">22</span><span class="chip">25</span><span class="chip">123</span><span class="chip">161</span><span class="chip">3389</span></div>
+        <div class="stats">
+          <div class="stat"><span>Running</span><b id="sRun">—</b></div>
+          <div class="stat"><span>Free</span><b id="sFree">—</b></div>
+          <div class="stat"><span>Max s</span><b id="sMax">—</b></div>
+        </div>
+      </section>
 
-      <div class="stats">
-        <div class="stat">Running<b id="sRun">—</b></div>
-        <div class="stat">Free slots<b id="sSlots">—</b></div>
-        <div class="stat">Max time<b id="sMax">—</b></div>
-      </div>
+      <section class="card">
+        <h2>Jobs</h2>
+        <p class="hint">Chal rahe jobs. ■ se single stop, neeche se sab.</p>
+        <div id="jobBody"><div class="job"><span class="d">No jobs</span></div></div>
+        <button class="stop" id="stopAllBtn">■ Stop all my jobs</button>
+        <p class="msg" id="jobMsg"></p>
+      </section>
+
+      <section class="card" id="ownerCard" hidden>
+        <h2>Codes</h2>
+        <p class="hint">Owner only. Code generate karo, user bot me redeem karega.</p>
+        <div class="two">
+          <div><label for="genDays">Days</label><input id="genDays" type="number" value="1" min="1"></div>
+          <div><label for="genUses">Uses</label><input id="genUses" type="number" value="1" min="1"></div>
+        </div>
+        <button id="genBtn">Generate</button>
+        <p class="msg" id="genMsg"></p>
+        <div id="codeBody"><div class="code"><span class="d">—</span></div></div>
+      </section>
+
+      <section class="card" id="ownerSet" hidden>
+        <h2>Settings</h2>
+        <div class="two">
+          <div><label for="setTime">Max time</label><input id="setTime" type="number" min="1"></div>
+          <div><label for="setConc">Max concurrent</label><input id="setConc" type="number" min="1"></div>
+        </div>
+        <button id="setBtn">Save</button>
+        <p class="msg" id="setMsg"></p>
+      </section>
+
+      <section class="card">
+        <h2>Plans</h2>
+        <p class="hint">Plan par tap karo — Telegram par message ban jayega.</p>
+        <div id="plans"><div class="plan"><span class="d">loading…</span></div></div>
+      </section>
+
     </div>
+  </main>
 
-    <div class="card">
-      <h2 style="margin-top:0">▤ Jobs</h2>
-      <table>
-        <thead><tr><th>Target</th><th>Dur</th><th>Left</th><th></th></tr></thead>
-        <tbody id="jobBody"><tr><td colspan="4" class="muted">No jobs</td></tr></tbody>
-      </table>
-      <button class="danger" id="stopAllBtn">■ Stop all my jobs</button>
-      <p id="jobMsg" role="status"></p>
-    </div>
-
-    <div class="card" id="ownerCard" hidden>
-      <h2 style="margin-top:0">🎟️ Codes (owner)</h2>
-      <div class="fields">
-        <div><label for="genDays">Days</label><input id="genDays" type="number" value="1" min="1"></div>
-        <div><label for="genUses">Max uses</label><input id="genUses" type="number" value="1" min="1"></div>
-      </div>
-      <button id="genBtn">Generate code</button>
-      <p id="genMsg" role="status"></p>
-      <table>
-        <thead><tr><th>Code</th><th>Left</th><th>Used</th><th></th></tr></thead>
-        <tbody id="codeBody"><tr><td colspan="4" class="muted">—</td></tr></tbody>
-      </table>
-    </div>
-
-    <div class="card" id="ownerSet" hidden>
-      <h2 style="margin-top:0">⚙️ Settings</h2>
-      <div class="fields">
-        <div><label for="setTime">Max time (s)</label><input id="setTime" type="number" min="1"></div>
-        <div><label for="setConc">Max concurrent</label><input id="setConc" type="number" min="1"></div>
-      </div>
-      <button id="setBtn">Save</button>
-      <p id="setMsg" role="status"></p>
-    </div>
-
-    <div class="card">
-      <h2 style="margin-top:0">💰 Plans</h2>
-      <small>Plan par tap karo — Telegram par admin ko message ban jayega.</small>
-      <div id="plans" style="margin-top:12px"></div>
-    </div>
-
-  </div>
+  <footer>LEGEND NETWORK · Engine v5</footer>
 </div>
 
-<footer>LEGEND NETWORK · Engine v4</footer>
-
 <script>
-/* ====== YAHAN APNA WORKER URL ====== */
+/* ====== APNA WORKER URL YAHAN ====== */
 const API = "https://soul-api.kumarankush71178.workers.dev";
 
 const $ = id => document.getElementById(id);
 let KEY = localStorage.getItem("lg_key") || "";
 let SECRET = localStorage.getItem("lg_secret") || "";
-let ROLE = "";
-let CFG = {prices:[], admin_username:"", max_time:240, max_concurrent:2};
-let POLL = null;
+let ROLE = "", CFG = {prices:[], admin_username:"LEGEND_BLACKHATZ", max_time:240, max_concurrent:2}, POLL = null;
 
-const say = (el, t, c) => { const n = $(el); n.className = c || ""; n.textContent = t; };
-const secH = () => SECRET ? {"x-admin-secret": SECRET} : {};
+const say = (el,t,c) => { const n = $(el); if(!n) return; n.className = "msg " + (c||""); n.textContent = t; };
+const secH = () => SECRET ? {"x-admin-secret":SECRET} : {};
 
-async function call(path, opts = {}){
+setInterval(()=>{ const d=new Date(); $("clock").textContent = String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }, 1000);
+
+async function call(path, opts={}){
   try{
-    const r = await fetch(API + path, {
-      ...opts,
-      headers: {"content-type":"application/json", "x-api-key": KEY, ...(opts.headers || {})}
-    });
-    const body = await r.json().catch(() => ({}));
-    return {code: r.status, body};
-  }catch(e){
-    return {code: 0, body: {error: "network error"}};
-  }
+    const r = await fetch(API+path, {...opts, headers:{"content-type":"application/json","x-api-key":KEY, ...(opts.headers||{})}});
+    const body = await r.json().catch(()=>({}));
+    return {code:r.status, body};
+  }catch(e){ return {code:0, body:{error:"network error"}}; }
 }
 
 async function loadConfig(){
-  try{
-    const r = await fetch(API + "/api/config");
-    if(r.ok) CFG = await r.json();
-  }catch(e){}
+  try{ const r = await fetch(API+"/api/config"); if(r.ok) CFG = await r.json(); }catch(e){}
+  $("byLine").textContent = "by @" + (CFG.admin_username || "LEGEND_BLACKHATZ");
   $("sMax").textContent = CFG.max_time + "s";
   $("dur").max = CFG.max_time;
   $("dur").value = Math.min(30, CFG.max_time);
 
-  $("plans").innerHTML = (CFG.prices || []).map((p, i) =>
-    `<div class="plan">
-       <div><b>${p.label}</b><br><small>${p.price} 💵</small></div>
-       <button data-buy="${i}">Buy</button>
-     </div>`).join("");
+  $("plans").innerHTML = (CFG.prices||[]).map((p,i)=>
+    `<div class="plan"><div><div class="n">${p.label}</div><div class="p">${p.price} 💵</div></div>
+     <button data-buy="${i}">Buy</button></div>`).join("") || `<div class="plan"><span class="d">no plans</span></div>`;
 
-  document.querySelectorAll("[data-buy]").forEach(b => {
-    b.onclick = () => {
+  document.querySelectorAll("[data-buy]").forEach(b=>{
+    b.onclick = ()=>{
       const p = CFG.prices[+b.dataset.buy];
       const txt = encodeURIComponent(`Hi, mujhe plan chahiye: ${p.label} (${p.price})`);
-      window.open(`https://t.me/${CFG.admin_username}?text=${txt}`, "_blank");
+      window.open(`https://t.me/${CFG.admin_username}?text=${txt}`,"_blank");
     };
   });
 }
 
 async function doLogin(){
   KEY = $("keyIn").value.trim();
-  if(!KEY) return say("loginMsg", "key daalo", "bad");
-  say("loginMsg", "checking…", "muted");
-
-  const r = await call("/api/login", {method:"POST", body: JSON.stringify({key: KEY})});
-  if(r.code !== 200) return say("loginMsg", r.body.error || "login failed", "bad");
-
+  if(!KEY) return say("loginMsg","key daalo","bad");
+  say("loginMsg","checking…");
+  const r = await call("/api/login",{method:"POST", body:JSON.stringify({key:KEY})});
+  if(r.code !== 200) return say("loginMsg", r.body.error||"login failed","bad");
   ROLE = r.body.role;
-  localStorage.setItem("lg_key", KEY);
-
+  localStorage.setItem("lg_key",KEY);
   if(ROLE === "owner" && !SECRET){
     const s = prompt("Owner admin secret:");
-    if(s){ SECRET = s.trim(); localStorage.setItem("lg_secret", SECRET); }
+    if(s){ SECRET = s.trim(); localStorage.setItem("lg_secret",SECRET); }
   }
   enterApp();
 }
@@ -203,75 +211,57 @@ async function doLogin(){
 function enterApp(){
   $("loginCard").hidden = true;
   $("app").hidden = false;
-  $("roleTitle").textContent = ROLE === "owner" ? "⚡ Owner Console" : "⚡ Launch Attack";
+  $("roleTitle").textContent = ROLE === "owner" ? "Owner console" : "Launch attack";
   $("ownerCard").hidden = ROLE !== "owner";
   $("ownerSet").hidden = ROLE !== "owner";
-  clearInterval(POLL);
-  poll();
-  POLL = setInterval(poll, 3000);
+  clearInterval(POLL); poll(); POLL = setInterval(poll, 3000);
 }
 
 function logout(){
   clearInterval(POLL);
   localStorage.removeItem("lg_key");
-  KEY = ""; ROLE = "";
-  $("app").hidden = true;
-  $("loginCard").hidden = false;
-  say("loginMsg", "logged out", "muted");
+  KEY=""; ROLE="";
+  $("app").hidden = true; $("loginCard").hidden = false;
+  say("loginMsg","logged out");
 }
 
 async function poll(){
   const r = await call("/api/status");
   if(r.code === 401){ logout(); return; }
-  if(r.code !== 200) return say("statusLine", r.body.error || "status error", "bad");
-
-  const items = r.body.items || [];
+  if(r.code !== 200) return say("statusLine", r.body.error||"status error","bad");
+  const items = r.body.items||[];
   $("sRun").textContent = items.length;
-  $("sSlots").textContent = Math.max(0, (r.body.max_concurrent || 0) - items.length);
-  $("sMax").textContent = (r.body.max_time || 0) + "s";
+  $("sFree").textContent = Math.max(0,(r.body.max_concurrent||0)-items.length);
+  $("sMax").textContent = (r.body.max_time||0)+"s";
   $("statusLine").textContent = "engine live · " + items.length + "/" + r.body.max_concurrent + " slots";
 
-  $("jobBody").innerHTML = items.map(j => {
-    const left = Math.max(0, Math.round((j.created + j.time * 1000 - Date.now()) / 1000));
-    return `<tr>
-      <td>${j.ip}:${j.port}</td><td>${j.time}s</td><td class="ok">${left}s</td>
-      <td><button class="mini danger" data-stop="${j.id}">■</button></td>
-    </tr>`;
-  }).join("") || `<tr><td colspan="4" class="muted">No jobs</td></tr>`;
+  $("jobBody").innerHTML = items.map(j=>{
+    const left = Math.max(0, Math.round((j.created + j.time*1000 - Date.now())/1000));
+    return `<div class="job"><div><div class="t">${j.ip}:${j.port}</div><div class="d">${j.time}s · ${left}s left</div></div>
+      <button class="mini stop" data-stop="${j.id}">■</button></div>`;
+  }).join("") || `<div class="job"><span class="d">No jobs</span></div>`;
 
-  document.querySelectorAll("[data-stop]").forEach(b => {
-    b.onclick = async () => {
-      await call("/api/stop", {method:"POST", body: JSON.stringify({id: b.dataset.stop})});
-      poll();
-    };
+  document.querySelectorAll("[data-stop]").forEach(b=>{
+    b.onclick = async ()=>{ await call("/api/stop",{method:"POST",body:JSON.stringify({id:b.dataset.stop})}); poll(); };
   });
 
   if(ROLE === "owner"){
     const s = await call("/api/admin/settings");
-    if(s.code === 200){
-      $("setTime").value = s.body.max_time;
-      $("setConc").value = s.body.max_concurrent;
-    }
+    if(s.code === 200){ $("setTime").value = s.body.max_time; $("setConc").value = s.body.max_concurrent; }
     loadCodes();
   }
 }
 
 async function loadCodes(){
-  const r = await call("/api/admin/codes", {headers: secH()});
+  const r = await call("/api/admin/codes",{headers:secH()});
   if(r.code !== 200) return;
-  $("codeBody").innerHTML = (r.body.items || []).map(c => {
-    const h = Math.max(0, Math.round((c.expires_at - Date.now()) / 3600000));
-    return `<tr>
-      <td><code>${c.code}</code></td><td>${h}h</td><td>${c.redeem_count}/${c.max_uses}</td>
-      <td><button class="mini danger" data-del="${c.code}">✕</button></td>
-    </tr>`;
-  }).join("") || `<tr><td colspan="4" class="muted">—</td></tr>`;
-
-  document.querySelectorAll("[data-del]").forEach(b => {
-    b.onclick = async () => {
-      await call("/api/admin/code?code=" + encodeURIComponent(b.dataset.del), {method:"DELETE", headers: secH()});
-      loadCodes();
-    };
+  $("codeBody").innerHTML = (r.body.items||[]).map(c=>{
+    const h = Math.max(0, Math.round((c.expires_at-Date.now())/3600000));
+    return `<div class="code"><code>${c.code}</code><span class="d">${h}h · ${c.redeem_count}/${c.max_uses}</span>
+      <button class="mini stop" data-del="${c.code}">✕</button></div>`;
+  }).join("") || `<div class="code"><span class="d">—</span></div>`;
+  document.querySelectorAll("[data-del]").forEach(b=>{
+    b.onclick = async ()=>{ await call("/api/admin/code?code="+encodeURIComponent(b.dataset.del),{method:"DELETE",headers:secH()}); loadCodes(); };
   });
 }
 
@@ -279,41 +269,37 @@ $("loginBtn").onclick = doLogin;
 $("keyIn").onkeydown = e => { if(e.key === "Enter") doLogin(); };
 $("logoutBtn").onclick = logout;
 
-$("atkBtn").onclick = async () => {
-  const body = {ip: $("ip").value.trim(), port: +$("port").value, time: +$("dur").value};
-  const r = await call("/api/attack", {method:"POST", body: JSON.stringify(body)});
-  say("atkMsg", r.code === 202 ? "✅ started" : (r.body.error || "failed"), r.code === 202 ? "ok" : "bad");
-  if(r.code === 202) poll();
+$("atkBtn").onclick = async ()=>{
+  const body = {ip:$("ip").value.trim(), port:+$("port").value, time:+$("dur").value};
+  const r = await call("/api/attack",{method:"POST", body:JSON.stringify(body)});
+  say("atkMsg", r.code===202 ? "✅ started" : (r.body.error||"failed"), r.code===202?"ok":"bad");
+  if(r.code===202) poll();
 };
 
-$("stopAllBtn").onclick = async () => {
-  const r = await call("/api/stopall", {method:"POST", body:"{}"});
-  say("jobMsg", r.code === 200 ? "stopped" : (r.body.error || "failed"), r.code === 200 ? "ok" : "bad");
+$("stopAllBtn").onclick = async ()=>{
+  const r = await call("/api/stopall",{method:"POST", body:"{}"});
+  say("jobMsg", r.code===200 ? "stopped" : (r.body.error||"failed"), r.code===200?"ok":"bad");
   poll();
 };
 
-$("genBtn").onclick = async () => {
-  const r = await call("/api/admin/gen", {
-    method:"POST", headers: secH(),
-    body: JSON.stringify({days: +$("genDays").value, uses: +$("genUses").value})
-  });
-  say("genMsg", r.code === 200 ? "✅ " + r.body.code : (r.body.error || "failed"), r.code === 200 ? "ok" : "bad");
-  if(r.code === 200) loadCodes();
+$("genBtn").onclick = async ()=>{
+  const r = await call("/api/admin/gen",{method:"POST", headers:secH(),
+    body:JSON.stringify({days:+$("genDays").value, uses:+$("genUses").value})});
+  say("genMsg", r.code===200 ? "✅ "+r.body.code : (r.body.error||"failed"), r.code===200?"ok":"bad");
+  if(r.code===200) loadCodes();
 };
 
-$("setBtn").onclick = async () => {
-  const r = await call("/api/admin/settings", {
-    method:"POST", headers: secH(),
-    body: JSON.stringify({max_time: +$("setTime").value, max_concurrent: +$("setConc").value})
-  });
-  say("setMsg", r.code === 200 ? "✅ saved" : (r.body.error || "failed"), r.code === 200 ? "ok" : "bad");
+$("setBtn").onclick = async ()=>{
+  const r = await call("/api/admin/settings",{method:"POST", headers:secH(),
+    body:JSON.stringify({max_time:+$("setTime").value, max_concurrent:+$("setConc").value})});
+  say("setMsg", r.code===200 ? "✅ saved" : (r.body.error||"failed"), r.code===200?"ok":"bad");
 };
 
-(async () => {
+(async ()=>{
   await loadConfig();
   if(KEY){
-    const r = await call("/api/login", {method:"POST", body: JSON.stringify({key: KEY})});
-    if(r.code === 200){ ROLE = r.body.role; enterApp(); }
+    const r = await call("/api/login",{method:"POST", body:JSON.stringify({key:KEY})});
+    if(r.code===200){ ROLE = r.body.role; enterApp(); }
   }
 })();
 </script>
