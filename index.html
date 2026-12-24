@@ -44,18 +44,19 @@ button{font:inherit;cursor:pointer}
 .page-heading p{margin:8px 0 0;color:var(--mut);font-size:13px}
 .plan-list{display:flex;flex-direction:column;gap:14px;padding:12px 0 16px}
 .plan-card{position:relative;background:var(--card);border:1px solid #303331;border-radius:20px;padding:18px 18px 17px}
-.plan-card.featured{margin-top:9px;background:var(--acc);border-color:var(--acc);color:#090b07;box-shadow:5px 7px 0 rgba(118,255,3,.17)}
+.plan-card.best-value{margin-top:9px}
+.plan-card.selected{background:var(--acc);border-color:var(--acc);color:#090b07;box-shadow:5px 7px 0 rgba(118,255,3,.17)}
 .plan-badge{position:absolute;right:17px;top:-13px;padding:4px 12px;border-radius:999px;background:#080908;color:var(--acc);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .plan-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .plan-name{font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .plan-price{white-space:nowrap;text-align:right;font-size:23px;line-height:1;font-weight:700}
 .plan-price small{margin-left:4px;font-size:12px;font-weight:500;color:var(--mut)}
-.plan-card.featured .plan-price small{color:#24400B}
+.plan-card.selected .plan-price small{color:#24400B}
 .plan-desc{margin:7px 0 15px;color:var(--mut);font-size:12px}
-.plan-card.featured .plan-desc{color:#24400B}
+.plan-card.selected .plan-desc{color:#24400B}
 .buy-btn{width:100%;height:45px;border:2px solid var(--acc);border-radius:12px;background:transparent;color:var(--acc);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .buy-btn:active{filter:brightness(.88)}
-.plan-card.featured .buy-btn{background:#080908;border-color:#080908;color:var(--acc)}
+.plan-card.selected .buy-btn{background:#080908;border-color:#080908;color:var(--acc)}
 .no-plans{padding:18px 0;color:var(--mut);font-size:13px}
 .console-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 6px}
 .console-head h2{margin:0;color:var(--acc);font-size:13px;letter-spacing:.15em;text-transform:uppercase}
@@ -213,6 +214,7 @@ const PLANS = [
 let KEY = localStorage.getItem("lg_key") || "";
 let SECRET = localStorage.getItem("lg_secret") || "";
 let ROLE = "";
+let selectedPlanDays = 30;
 let CFG = {admin_username:"LEGEND_BLACKHATZ", max_time:240, max_concurrent:2};
 let POLL = null;
 
@@ -264,9 +266,21 @@ function renderPlans(){
 
   PLANS.forEach(plan=>{
     const card = document.createElement("article");
-    card.className = "plan-card" + (plan.days === 30 ? " featured" : "");
+    card.className = "plan-card" + (plan.days === selectedPlanDays ? " selected" : "");
+    card.dataset.days = String(plan.days);
+    card.tabIndex = 0;
+    card.setAttribute("aria-label",plan.label + " plan, ₹" + plan.price);
+    card.setAttribute("aria-pressed",String(plan.days === selectedPlanDays));
+    card.addEventListener("click",()=>selectPlan(plan));
+    card.addEventListener("keydown",event=>{
+      if(event.key === "Enter" || event.key === " "){
+        event.preventDefault();
+        selectPlan(plan);
+      }
+    });
 
     if(plan.days === 30){
+      card.classList.add("best-value");
       const badge = document.createElement("span");
       badge.className = "plan-badge";
       badge.textContent = "Best value";
@@ -297,10 +311,23 @@ function renderPlans(){
     buy.className = "buy-btn";
     buy.type = "button";
     buy.textContent = "Buy now";
-    buy.addEventListener("click",()=>buyPlan(plan));
+    buy.addEventListener("click",event=>{
+      event.stopPropagation();
+      selectPlan(plan);
+      buyPlan(plan);
+    });
 
     card.append(top,desc,buy);
     root.appendChild(card);
+  });
+}
+
+function selectPlan(plan){
+  selectedPlanDays = plan.days;
+  document.querySelectorAll(".plan-card").forEach(card=>{
+    const selected = Number(card.dataset.days) === selectedPlanDays;
+    card.classList.toggle("selected",selected);
+    card.setAttribute("aria-pressed",String(selected));
   });
 }
 
